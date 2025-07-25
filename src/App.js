@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+import {BrowserRouter, Route, Switch, Redirect} from 'react-router-dom'
 
-export default App;
+import LoginForm from './Components/LoginForm'
+import Home from './Components/Home'
+import Products from './Components/Products'
+import Cart from './Components/Cart'
+import NotFound from './Components/NotFound'
+import ProductItemDetails from './Components/ProductItemDetails'
+
+import './App.css'
+import ProtectedRoute from './Components/ProtectedRoute'
+
+const App = () => (
+  <BrowserRouter>
+    <Switch>
+      <Route exact path="/login" component={LoginForm} />
+      <ProtectedRoute exact path='/' component={Home} />
+      <ProtectedRoute exact path="/products" component={Products} />
+      <ProtectedRoute exact path="/products/:id" component={ProductItemDetails} />
+      <ProtectedRoute exact path="/cart" component={Cart} />
+      <Route exact path="/not-found" component={NotFound} />
+      <Redirect to='/not-found' />
+    </Switch>
+  </BrowserRouter>
+)
+
+export default App
